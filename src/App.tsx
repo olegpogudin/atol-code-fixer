@@ -10,8 +10,10 @@ import {
   recordVisit, adminGetOverview, adminSetKeyRevoked
 } from './api';
 import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
+import { AtolHumanGate } from './components/AtolHumanGate';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
+
 const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/aDgb-xafLLZwz9uIrMjAMA';
 const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrI0QkRUN2u-XtAesnQ';
 
@@ -208,7 +210,9 @@ useEffect(() => {
     : t.safe;
 
   return (
+    <AtolHumanGate isTwa={isTwa} productName="ATOL SCAM & LINK GUARD">
     <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      
       <style>{`@keyframes atolPulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #34d399; } 50% { opacity: 0.35; transform: scale(0.82); box-shadow: 0 0 2px #10b981; } }`}</style>
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 54px' }}>
         
@@ -800,8 +804,10 @@ useEffect(() => {
             
           </div>
         </div>
-      )}
+            )}
     </div>
+    </AtolHumanGate>
   );
 }
+      
 
