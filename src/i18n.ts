@@ -90,7 +90,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     proHint: 'Free: 2 fixes/24h. Enter your ATOL Code Fixer or ATOL SHIELD key.',
     save: 'Save',
     cats: { auto: 'Auto-Detect', python: 'Python', javascript: 'JS / TS', sql: 'SQL / DB', security: 'OWASP Audit' },
-    sampleScam: 'def check(x)\n    API_KEY = "AIzaSyFakeKey123"\n    if x > 10\n        return {"ok": True, "k": API_KEY}',
+    sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
+    
     sampleSafe: 'def check(x: int) -> dict:\n    return {"ok": x > 10}'
   },
   
@@ -130,7 +131,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     proHint: 'Безкоштовно: 2 фікси/24 год. Введіть ключ ATOL Code Fixer або ATOL SHIELD.',
     save: 'Зберегти',
     cats: { auto: 'Авто-вибір', python: 'Python', javascript: 'JS / TS', sql: 'SQL / БД', security: 'Аудит OWASP' },
-    sampleScam: 'def check(x)\n    API_KEY = "AIzaSyFakeKey123"\n    if x > 10\n        return {"ok": True, "k": API_KEY}',
+    sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
+    
     sampleSafe: 'def check(x: int) -> dict:\n    return {"ok": x > 10}'
   },
   ru: {
@@ -169,7 +171,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     proHint: 'Бесплатно: 2 фикса/24 ч. Введите ключ ATOL Code Fixer или ATOL SHIELD.',
     save: 'Сохранить',
     cats: { auto: 'Авто-выбор', python: 'Python', javascript: 'JS / TS', sql: 'SQL / БД', security: 'Аудит OWASP' },
-    sampleScam: 'def check(x)\n    API_KEY = "AIzaSyFakeKey123"\n    if x > 10\n        return {"ok": True, "k": API_KEY}',
+    sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
+    
     sampleSafe: 'def check(x: int) -> dict:\n    return {"ok": x > 10}'
   },
 };
