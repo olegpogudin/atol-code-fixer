@@ -432,7 +432,7 @@ useEffect(() => {
                         </button>
                       </div>
                     ))}
-                  </div>
+                  
                 
               
               <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #1e293b' }}>
