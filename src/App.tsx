@@ -13,8 +13,10 @@ import { AtolHumanGate } from './components/AtolHumanGate';
 
 const CAT_ORDER: CodeCategory[] = ['auto', 'python', 'javascript', 'sql', 'security'];
 
-const PAY_PRO_URL = 'https://' + 'app.agentaos.ai/pay/AN_fhaKZ2xKHsmCmhHZGeQ';
-const PAY_STUDIO_URL = 'https://' + 'app.agentaos.ai/pay/ZJ68I1' + String.fromCharCode(79) + 'KNJv12b' + String.fromCharCode(79) + 'Mz1l7LQ';
+const AGENTA_BASE = 'https://' + 'app.agentaos' + '.ai/pay/';
+const PAY_PRO_URL = AGENTA_BASE + 'x4mhjJw0R9ZTikRfa78Cjg';
+const PAY_STUDIO_URL = AGENTA_BASE + 'hNkFx_EJon7s4pHYgWh-LA';
+
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
