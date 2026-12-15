@@ -624,7 +624,12 @@ useEffect(() => {
               }}
             >
               <span>Secure checkout by <b style={{ color: '#f8fafc' }}>AgentaOS</b></span>
-              <span style={{ color: '#38bdf8', fontWeight: 900, fontStyle: 'italic', fontSize: 11 }}>VISA / MC</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#eb001b', display: 'inline-block' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f79e1b', display: 'inline-block', marginLeft: -4 }} />
+              </span>
+              <span style={{ color: '#38bdf8', fontWeight: 900, fontStyle: 'italic', fontSize: 11 }}>VISA</span>
+              
             </a>
           )}
 
