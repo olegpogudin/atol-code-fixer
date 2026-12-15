@@ -537,7 +537,8 @@ useEffect(() => {
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 14.5, color: '#34d399' }}>{result.syntax_verified ? t.safe : t.suspicious}</div>
                   <div style={{ fontSize: 11.5, color: '#94a3b8' }}>
-                    {result.language.toUpperCase()} {result.latency_ms ? `· ${result.latency_ms} ms` : ''} {result.free_remaining !== null ? `· Free left: ${result.free_remaining}/2` : ''}
+                    {result.language.toUpperCase()}{(result.duration_ms || result.latency_ms) ? ` · ${result.duration_ms || result.latency_ms} ms` : ''}{result.free_remaining !== null && result.free_remaining !== undefined ? (result.free_remaining < 0 ? ' · ∞ Unlimited' : ` · Left: ${result.free_remaining}/${result.free_limit || 2}`) : ''}
+                    
                   </div>
                 </div>
               </div>
