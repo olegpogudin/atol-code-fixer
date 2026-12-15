@@ -70,7 +70,9 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     persDesc: 'PRO ($9.99/mo): 60 fixes/mo (up to 15,000 chars), OWASP security audit, priority queue.',
     famDesc: 'Studio & API ($19.99/mo): 250 fixes/mo (up to 30,000 chars) + API key for IDE & CI/CD.',
     payBtn: 'Pay',
-    shieldNote: 'Already have an ATOL SHIELD key? Enter it in the key menu for full access at no extra cost.',
+    shieldNote: 'BONUS: ATOL SHIELD Enterprise ($99/mo) includes free access to Studio & API ($19.99/mo). Lite ($9) & PRO ($29) plans require a separate Code Fixer key.',
+
+    
     placeholder: 'Paste broken code, stack trace, or snippet for OWASP security audit...',
     paste: 'Paste',
     clear: 'Clear',
@@ -111,7 +113,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     persDesc: 'PRO ($9.99/міс): 60 фіксів/міс (до 15 000 символів), аудит OWASP, пріоритетна черга.',
     famDesc: 'Studio & API ($19.99/міс): 250 фіксів/міс (до 30 000 символів) + API-ключ для IDE та CI/CD.',
     payBtn: 'Оплатити',
-    shieldNote: 'Вже маєте ключ ATOL SHIELD? Введіть його у меню ключа для повного доступу без доплат.',
+    shieldNote: 'БОНУС: Тариф ATOL SHIELD Enterprise ($99/міс) включає безкоштовний доступ до Studio & API ($19.99/міс). Для тарифів Lite ($9) та PRO ($29) потрібен окремий ключ Code Fixer.',
+    
     placeholder: 'Вставте код із помилкою або фрагмент для аудиту безпеки...',
     paste: 'Вставити',
     clear: 'Очистити',
@@ -151,7 +154,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     persDesc: 'PRO ($9.99/мес): 60 фиксов/мес (до 15 000 символов), аудит OWASP, приоритет.',
     famDesc: 'Studio & API ($19.99/мес): 250 фиксов/мес (до 30 000 символов) + API-ключ для IDE и CI/CD.',
     payBtn: 'Оплатить',
-    shieldNote: 'Уже есть ключ ATOL SHIELD? Введите его в меню ключа для полного доступа без доплат.',
+    shieldNote: 'БОНУС: Тариф ATOL SHIELD Enterprise ($99/мес) включает бесплатный доступ к Studio & API ($19.99/мес). Для тарифов Lite ($9) и PRO ($29) требуется отдельный ключ Code Fixer.',
+    
     placeholder: 'Вставьте код с ошибкой или фрагмент для аудита безопасности...',
     paste: 'Вставить',
     clear: 'Очистить',
