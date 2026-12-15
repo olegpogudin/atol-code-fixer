@@ -1,21 +1,16 @@
-export type ScamCategory = 'links' | 'messages' | 'jobs' | 'marketplace' | 'business';
+export type CodeCategory = 'auto' | 'python' | 'javascript' | 'sql' | 'security';
 
-export interface LinkFinding {
-  raw: string;
-  final_url: string;
-  domain: string;
-  flags: string[];
-  risk: 'LOW' | 'MEDIUM' | 'HIGH';
-}
-
-export interface ScamResult {
-  risk_level: 'SAFE' | 'SUSPICIOUS' | 'DANGEROUS';
-  scam_score: number;
-  scam_type: string;
-  red_flags: string[];
-  advice: string;
-  links?: LinkFinding[];
-  cached?: boolean;
+export interface CodeFixResult {
+  fixed_code: string;
+  language: string;
+  root_cause: string;
+  alternatives_compared: string;
+  confidence: number;
+  secrets_scrubbed: number;
+  syntax_verified: boolean;
+  syntax_note: string;
+  self_healed: boolean;
+  free_remaining: number | null;
   latency_ms?: number;
 }
 
@@ -24,16 +19,16 @@ export interface HistoryItem {
   ts: number;
   snippet: string;
   fullText: string;
-  category: ScamCategory;
-  result: ScamResult;
+  category: CodeCategory;
+  result: CodeFixResult;
 }
 
 const _envUrl = (import.meta.env.VITE_API_URL || '').trim();
 const _host = ['ai', 'firewall', 'shield'].join('-') + '.' + ['onrender', 'com'].join('.');
 const API_BASE = (_envUrl && _envUrl.includes(_host) ? _envUrl : 'https://' + _host).replace(/\/$/, '');
-const KEY_STORAGE = 'atol_scam_api_key';
-const HISTORY_STORAGE = 'atol_scam_history_v1';
-const VALID_RISKS = ['SAFE', 'SUSPICIOUS', 'DANGEROUS'] as const;
+const KEY_STORAGE = 'atol_code_fixer_api_key';
+const HISTORY_STORAGE = 'atol_code_fixer_history_v1';
+
 
 export function getSavedKey(): string {
   try { return localStorage.getItem(KEY_STORAGE) || ''; } catch { return ''; }
@@ -54,7 +49,8 @@ export function loadHistory(): HistoryItem[] {
   } catch { return []; }
 }
 
-export function saveToHistory(text: string, category: ScamCategory, result: ScamResult): HistoryItem[] {
+export function saveToHistory(text: string, category: CodeCategory, result: CodeFixResult): HistoryItem[] {
+  
   const clean = text.trim();
   const item: HistoryItem = {
     id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -94,45 +90,34 @@ async function fetchWithTimeout(url: string, init: RequestInit, ms = 65000): Pro
   }
 }
 
-export async function checkScam(text: string, category: ScamCategory): Promise<ScamResult> {
+export async function repairCode(code: string, lang: CodeCategory, errorText = ''): Promise<CodeFixResult> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   const key = getSavedKey();
   if (key) headers['X-API-Key'] = key;
 
-  const res = await fetchWithTimeout(`${API_BASE}/api/scam-guard/check`, {
+  const res = await fetchWithTimeout(`${API_BASE}/api/code-fixer/repair`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ text, category }),
+    body: JSON.stringify({ code, error_text: errorText, lang }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
 
-  const rawRisk = String(data?.risk_level || '').toUpperCase().trim();
-  const score = Number(data?.scam_score);
-  const dangerSet = ['DANGEROUS', 'DANGER', 'HIGH_RISK', 'CRITICAL', 'SCAM', 'MALICIOUS'];
-  const normRisk: ScamResult['risk_level'] | '' =
-    rawRisk === 'SAFE' ? 'SAFE'
-    : rawRisk === 'SUSPICIOUS' || rawRisk === 'MEDIUM' ? 'SUSPICIOUS'
-    : dangerSet.includes(rawRisk) ? 'DANGEROUS'
-    : '';
-  if (!normRisk || !Number.isFinite(score)) {
-    throw new Error('Invalid security verdict from server. Please retry.');
-  }
-  const safeScore = Math.max(0, Math.min(100, Math.round(score)));
-  const finalRisk: ScamResult['risk_level'] =
-    normRisk === 'SAFE' && safeScore >= 70 ? 'DANGEROUS'
-    : normRisk === 'SAFE' && safeScore >= 35 ? 'SUSPICIOUS'
-    : normRisk;
   return {
-    ...data,
-    risk_level: finalRisk,
-    scam_score: safeScore,
-    red_flags: Array.isArray(data?.red_flags) ? data.red_flags : [],
-    links: Array.isArray(data?.links) ? data.links : [],
-    advice: typeof data?.advice === 'string' ? data.advice : '',
+    fixed_code: String(data?.fixed_code || code),
+    language: String(data?.language || lang || 'auto'),
+    root_cause: String(data?.root_cause || ''),
+    alternatives_compared: String(data?.alternatives_compared || ''),
+    confidence: Number(data?.confidence) || 95,
+    secrets_scrubbed: Number(data?.secrets_scrubbed) || 0,
+    syntax_verified: Boolean(data?.syntax_verified),
+    syntax_note: String(data?.syntax_note || ''),
+    self_healed: Boolean(data?.self_healed),
+    free_remaining: typeof data?.free_remaining === 'number' ? data.free_remaining : null,
+    latency_ms: Number(data?.latency_ms) || undefined,
   };
-  
 }
+
 
 
 export interface WhoAmI {
@@ -157,9 +142,10 @@ export interface AdminKeyItem {
   revoked?: boolean;
 }
 
-export async function adminIssueSgKey(plan: 'sg_personal' | 'sg_family', label: string): Promise<string> {
+export async function adminIssueSgKey(plan: 'cf_pro' | 'cf_studio', label: string): Promise<string> {
   const key = getSavedKey();
   const name = `${plan}:${label.trim() || 'manual'}`;
+  
   const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
