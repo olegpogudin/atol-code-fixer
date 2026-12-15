@@ -1,8 +1,9 @@
 {
   "id": "/",
-  "name": "ATOL Scam & Link Guard",
-  "short_name": "Scam Guard",
-  "description": "Instant AI check for suspicious links, SMS, job offers, and online deals.",
+  "name": "ATOL Code Fixer",
+  "short_name": "Code Fixer",
+  "description": "AI code repair, automatic secret scrubbing, AST verification, and OWASP security audit.",
+
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
