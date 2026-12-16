@@ -149,7 +149,7 @@ export async function adminIssueSgKey(plan: 'cf_pro' | 'cf_studio', label: strin
   const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-    body: JSON.stringify({ tier: plan, email }),
+    body: JSON.stringify({ tier: 'ent', email }),
   }, 65000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
