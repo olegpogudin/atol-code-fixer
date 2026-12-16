@@ -669,7 +669,7 @@ useEffect(() => {
 
           <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
         </footer>
-      </div>
+      
 
       {!apiKey && !isAdmin && (
         <div style={{
