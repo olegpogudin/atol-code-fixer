@@ -1,9 +1,14 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.vercel.atol_code_fixer.twa",
-        "sha256_cert_fingerprints": ["4C:AF:85:34:09:63:3F:78:1F:95:4C:37:38:EA:85:38:03:4E:06:4D:77:35:E6:C0:5F:F6:FD:78:B3:40:B9:88"]
-      }
-    }]
 
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.atol_code_fixer.twa",
+      "sha256_cert_fingerprints": [
+        "4C:AF:85:34:09:63:3F:78:1F:95:4C:37:38:EA:85:38:03:4E:06:4D:77:35:E6:C0:5F:F6:FD:78:B3:40:B9:88",
+        "1A:CD:BE:A4:FC:42:BC:CC:98:08:BE:81:66:CD:14:E5:8C:50:5C:6A:78:D4:E7:F0:89:14:31:61:29:0E:07:65"
+      ]
+    }
+  }
+]
