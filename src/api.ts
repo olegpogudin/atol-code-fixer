@@ -144,17 +144,18 @@ export interface AdminKeyItem {
 
 export async function adminIssueSgKey(plan: 'cf_pro' | 'cf_studio', label: string): Promise<string> {
   const key = getSavedKey();
-  const name = `${plan}:${label.trim() || 'manual'}`;
-  
+  const email = label.trim() || 'manual';
+
   const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-    body: JSON.stringify({ name }),
+    body: JSON.stringify({ tier: plan, email }),
   }, 65000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
   return data.api_key || data.key || JSON.stringify(data);
 }
+
 
 export function recordVisit(): void {
   fetch(`${API_BASE}/api/visit`, { method: 'POST' }).catch(() => {});
