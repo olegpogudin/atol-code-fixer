@@ -452,7 +452,7 @@ useEffect(() => {
       
             
           
-        )}
+        
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, marginBottom: 12 }}>
           {CAT_ORDER.map((c, idx) => (
