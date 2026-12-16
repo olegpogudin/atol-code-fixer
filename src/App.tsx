@@ -412,7 +412,10 @@ useEffect(() => {
                       </div>
                     ))}
                   </div>
-              )}
+                )}
+              </div>
+            )}
+          
                 
                 
         
@@ -685,7 +688,7 @@ useEffect(() => {
           </div>
         </div>
       )}
-    </div>
+    
     </AtolHumanGate>
   );
 }
