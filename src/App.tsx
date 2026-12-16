@@ -93,29 +93,8 @@ useEffect(() => {
       setAdminBusy(false);
     }
   };
-  const [memNote, setMemNote] = useState('');
-  const [memBusy, setMemBusy] = useState(false);
-  const [memMsg, setMemMsg] = useState('');
-  const memUrl = ['https:', '', 'ai-firewall-shield' + '.onrender.com', 'api', 'admin', 'memory'].join('/');
   
-  const adminHdr = () => ({ 'Content-Type': 'application/json', 'X-Admin-Key': localStorage.getItem('atol_admin_key') || apiKey || '' });
-  const handleCopyMemory = async () => {
-    setMemBusy(true); setMemMsg('');
-    try {
-      const r = await fetch(memUrl, { headers: adminHdr() });
-      const d = await r.json();
-      await navigator.clipboard.writeText(d.snapshot || 'Memory is empty.');
-      setMemMsg('Copied!'); setTimeout(() => setMemMsg(''), 2500);
-    } catch { setMemMsg('Error'); } finally { setMemBusy(false); }
-  };
-  const handleSaveMemory = async () => {
-    if (!memNote.trim()) return;
-    setMemBusy(true); setMemMsg('');
-    try {
-      await fetch(memUrl, { method: 'POST', headers: adminHdr(), body: JSON.stringify({ section: 'session_log', content: memNote.trim(), append: true }) });
-      setMemNote(''); setMemMsg('Saved!'); setTimeout(() => setMemMsg(''), 2500);
-    } catch { setMemMsg('Error'); } finally { setMemBusy(false); }
-  };
+  
 
   const changeLang = (next: LangCode) => {
     setLang(next);
@@ -435,20 +414,7 @@ useEffect(() => {
                   
                 
               
-              <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #1e293b' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#38bdf8' }}>ATLAS MEMORY (POSTGRES)</span>
-                <button onClick={handleCopyMemory} disabled={memBusy} style={{ padding: '4px 9px', borderRadius: 7, border: '1px solid #38bdf866', background: '#0c4a6e66', color: '#7dd3fc', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
-                  {memMsg || (memBusy ? '...' : 'Copy Snapshot')}
-                </button>
-              </div>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <input value={memNote} onChange={(e) => setMemNote(e.target.value)} placeholder="Save note to ATLAS MEMORY..." style={{ flex: 1, minWidth: 0, padding: '6px 8px', borderRadius: 8, border: '1px solid #334155', background: '#020617', color: '#f8fafc', fontSize: 11 }} />
-                <button onClick={handleSaveMemory} disabled={memBusy || !memNote.trim()} style={{ padding: '6px 10px', borderRadius: 8, border: 'none', background: '#38bdf8', color: '#0f172a', fontWeight: 800, fontSize: 11, cursor: 'pointer' }}>
-                  Save
-                </button>
-              </div>
-            </div>
+              
       
             
           
