@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Sparkles, ClipboardPaste, Trash2, KeyRound, History, AlertTriangle,
-  CheckCircle2, HelpCircle, CreditCard, Settings, Copy, Check, ShieldCheck, Code2
+  CheckCircle2, HelpCircle, CreditCard, Settings, Copy, Check, ShieldCheck, Code2,
+  Upload, Download, Share2
 } from 'lucide-react';
 import {
   CodeCategory, CodeFixResult, HistoryItem, WhoAmI, AdminOverview,
@@ -17,13 +18,14 @@ const AGENTA_BASE = 'https://' + 'app.agentaos' + '.ai/pay/';
 const PAY_PRO_URL = AGENTA_BASE + 'x4mhjJw0R9ZTikRfa78Cjg';
 const PAY_STUDIO_URL = AGENTA_BASE + 'hNkFx_EJon7s4pHYgWh-LA';
 
-
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
   const [cat, setCat] = useState<CodeCategory>('auto');
   const [text, setText] = useState('');
   const [errNote, setErrNote] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [error, setError] = useState('');
   const [result, setResult] = useState<CodeFixResult | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -109,6 +111,69 @@ useEffect(() => {
       setError('Clipboard blocked — paste manually.');
     }
   };
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const content = await file.text();
+      setText(content);
+      setUploadedFileName(file.name);
+      setResult(null);
+      setError('');
+      const ext = file.name.split('.').pop()?.toLowerCase() || '';
+      if (ext === 'py') setCat('python');
+      else if (['js', 'ts', 'tsx', 'jsx'].includes(ext)) setCat('javascript');
+      else if (ext === 'sql') setCat('sql');
+    } catch {
+      setError('Could not read file.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const getFixedFileName = () => {
+    const extMap: Record<string, string> = { python: 'py', javascript: 'js', typescript: 'ts', sql: 'sql', html: 'html', css: 'css', json: 'json', bash: 'sh', go: 'go', rust: 'rs', java: 'java', cpp: 'cpp', csharp: 'cs', php: 'php', ruby: 'rb' };
+    if (uploadedFileName && uploadedFileName.includes('.')) {
+      const idx = uploadedFileName.lastIndexOf('.');
+      return `${uploadedFileName.slice(0, idx)}_fixed${uploadedFileName.slice(idx)}`;
+    }
+    const langKey = (result?.language || '').toLowerCase();
+    return `fixed_code.${extMap[langKey] || 'txt'}`;
+  };
+
+  const handleDownloadFixed = () => {
+    if (!result?.fixed_code) return;
+    const fileName = getFixedFileName();
+    const blob = new Blob([result.fixed_code], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShareFixed = async () => {
+    if (!result?.fixed_code) return;
+    const fileName = getFixedFileName();
+    try {
+      const file = new File([result.fixed_code], fileName, { type: 'text/plain' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: fileName });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: fileName, text: result.fixed_code });
+        return;
+      }
+      handleDownloadFixed();
+    } catch {
+      // user cancelled share
+    }
+  };
+
 
   const handleRepair = async (overrideText?: string, overrideCat?: CodeCategory) => {
     const payload = (overrideText ?? text).trim();
@@ -495,32 +560,37 @@ useEffect(() => {
             </button>
           </div>
 
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".py,.js,.ts,.tsx,.jsx,.sql,.json,.html,.css,.sh,.yaml,.yml,.md,.txt,.go,.rs,.java,.cpp,.c,.cs,.php,.rb,.kt,.swift"
+            onChange={handleFileUpload}
+            style={{ display: 'none' }}
+          />
           <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
             <button
+              onClick={() => fileInputRef.current?.click()}
+              style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(52, 211, 153, 0.55)', background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.95) 0%, rgba(2, 44, 34, 0.98) 100%)', color: '#a7f3d0', fontSize: 13, fontWeight: 800, cursor: 'pointer' }}
+            >
+              <Upload size={15} /> {uploadedFileName ? uploadedFileName.slice(0, 14) : 'Upload File'}
+            </button>
+            <button
               onClick={handlePaste}
-              style={{
-                flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(56, 189, 248, 0.5)',
-                background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.95) 0%, rgba(8, 47, 73, 0.98) 100%)',
-                color: '#e0f2fe', fontSize: 13, fontWeight: 800, cursor: 'pointer'
-              }}
+              style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(56, 189, 248, 0.5)', background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.95) 0%, rgba(8, 47, 73, 0.98) 100%)', color: '#e0f2fe', fontSize: 13, fontWeight: 800, cursor: 'pointer' }}
             >
               <ClipboardPaste size={15} /> {t.paste}
             </button>
             {text && (
               <button
-                onClick={() => { setText(''); setErrNote(''); setResult(null); setError(''); }}
+                onClick={() => { setText(''); setErrNote(''); setUploadedFileName(''); setResult(null); setError(''); }}
                 aria-label={t.clear}
-                
-                  style={{
-                  padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(148, 163, 184, 0.45)',
-                  background: '#1e293b', color: '#cbd5e1', cursor: 'pointer'
-                }}
+                style={{ padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(148, 163, 184, 0.45)', background: '#1e293b', color: '#cbd5e1', cursor: 'pointer' }}
               >
                 <Trash2 size={15} />
               </button>
             )}
           </div>
+
 
           <button
             onClick={() => handleRepair()}
@@ -579,17 +649,32 @@ useEffect(() => {
             </div>
 
             <div style={{ background: '#070b14', border: '1px solid #1e293b', borderRadius: 11, padding: 10, marginBottom: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                <span style={{ fontSize: 11.5, fontWeight: 800, color: '#5eead4', display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <Code2 size={13} /> FIXED CODE
-                </span>
+               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: '#5eead4', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <Code2 size={13} /> FIXED CODE
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                <button
+                  onClick={handleDownloadFixed}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#38bdf8', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
+                >
+                  <Download size={12} /> Download
+                </button>
+                <button
+                  onClick={handleShareFixed}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#34d399', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
+                >
+                  <Share2 size={12} /> Share
+                </button>
                 <button
                   onClick={() => copyText(result.fixed_code, true)}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 9px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
                 >
                   {codeCopied ? <Check size={12} color="#34d399" /> : <Copy size={12} />} {codeCopied ? 'Copied' : 'Copy'}
                 </button>
               </div>
+            </div>
+
               <pre style={{ margin: 0, overflowX: 'auto', fontSize: 12.5, lineHeight: 1.45, color: '#a7f3d0', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
                 {result.fixed_code}
               </pre>
