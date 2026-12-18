@@ -159,21 +159,28 @@ useEffect(() => {
   const handleShareFixed = async () => {
     if (!result?.fixed_code) return;
     const fileName = getFixedFileName();
+    const safeShareName = fileName.replace(/\./g, '_') + '.txt';
     try {
-      const file = new File([result.fixed_code], fileName, { type: 'text/plain' });
+      const file = new File([result.fixed_code], safeShareName, { type: 'text/plain;charset=utf-8' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: fileName });
         return;
       }
+    } catch {
+      // fallback to text share below
+    }
+    try {
       if (navigator.share) {
         await navigator.share({ title: fileName, text: result.fixed_code });
         return;
       }
-      handleDownloadFixed();
     } catch {
-      // user cancelled share
+      // user cancelled
     }
+    handleDownloadFixed();
   };
+
+  
 
 
   const handleRepair = async (overrideText?: string, overrideCat?: CodeCategory) => {
