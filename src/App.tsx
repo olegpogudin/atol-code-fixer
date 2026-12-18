@@ -161,24 +161,21 @@ useEffect(() => {
     const fileName = getFixedFileName();
     const safeShareName = fileName.replace(/\./g, '_') + '.txt';
     try {
-      const file = new File([result.fixed_code], safeShareName, { type: 'text/plain;charset=utf-8' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: fileName });
-        return;
-      }
+      const file = new File([result.fixed_code], safeShareName, { type: 'text/plain' });
+      await navigator.share({ files: [file], title: fileName });
+      return;
     } catch {
-      // fallback to text share below
+      // fallback to text share
     }
     try {
       if (navigator.share) {
         await navigator.share({ title: fileName, text: result.fixed_code });
-        return;
       }
     } catch {
       // user cancelled
     }
-    handleDownloadFixed();
   };
+
 
   
 
