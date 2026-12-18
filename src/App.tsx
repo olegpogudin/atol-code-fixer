@@ -25,7 +25,8 @@ export default function App() {
   const [errNote, setErrNote] = useState('');
   const [uploadedFileName, setUploadedFileName] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
+  const [loading, setLoading] = useState(false);
+  
   const [error, setError] = useState('');
   const [result, setResult] = useState<CodeFixResult | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
