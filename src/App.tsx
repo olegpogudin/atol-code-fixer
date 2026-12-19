@@ -654,31 +654,12 @@ useEffect(() => {
             </div>
 
             <div style={{ background: '#070b14', border: '1px solid #1e293b', borderRadius: 11, padding: 10, marginBottom: 10 }}>
-               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
-              <span style={{ fontSize: 11.5, fontWeight: 800, color: '#5eead4', display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Code2 size={13} /> FIXED CODE
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <button
-                  onClick={handleDownloadFixed}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#38bdf8', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
-                >
-                  <Download size={12} /> Download
-                </button>
-                <button
-                  onClick={handleShareFixed}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#34d399', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
-                >
-                  <Share2 size={12} /> Share
-                </button>
-                <button
-                  onClick={() => copyText(result.fixed_code, true)}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 7, border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}
-                >
-                  {codeCopied ? <Check size={12} color="#34d399" /> : <Copy size={12} />} {codeCopied ? 'Copied' : 'Copy'}
-                </button>
+               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <span style={{ fontSize: 11.5, fontWeight: 800, color: '#5eead4', display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <Code2 size={13} /> FIXED CODE
+                </span>
               </div>
-            </div>
+
 
               <pre style={{ margin: 0, overflowX: 'auto', fontSize: 12.5, lineHeight: 1.45, color: '#a7f3d0', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
                 {result.fixed_code}
@@ -695,8 +676,30 @@ useEffect(() => {
                 <span style={{ fontWeight: 800, color: '#38bdf8' }}>{t.linkXray}: </span>{result.alternatives_compared}
               </div>
             )}
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 12 }}>
+              <button
+                onClick={() => copyText(result.fixed_code, true)}
+                style={{ padding: '9px 8px', borderRadius: 10, border: '1px solid #334155', background: '#070b14', color: '#e2e8f0', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+              >
+                {codeCopied ? '✓ Copied' : 'Copy Code'}
+              </button>
+              <button
+                onClick={handleDownloadFixed}
+                style={{ padding: '9px 8px', borderRadius: 10, border: '1px solid #0284c766', background: '#0c4a6e66', color: '#bae6fd', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+              >
+                Download
+              </button>
+              <button
+                onClick={handleShareFixed}
+                style={{ padding: '9px 8px', borderRadius: 10, border: '1px solid #10b98166', background: '#065f4666', color: '#a7f3d0', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+              >
+                Share
+              </button>
+            </div>
           </div>
         )}
+
           {history.length > 0 && (
           <div style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
