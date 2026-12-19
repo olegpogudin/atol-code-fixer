@@ -629,9 +629,9 @@ useEffect(() => {
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 14.5, color: '#34d399' }}>{result.syntax_verified ? t.safe : t.suspicious}</div>
                   <div style={{ fontSize: 11.5, color: '#94a3b8' }}>
-                    {result.language.toUpperCase()}{(result.duration_ms || result.latency_ms) ? ` · ${result.duration_ms || result.latency_ms} ms` : ''}{result.free_remaining !== null && result.free_remaining !== undefined ? (result.free_remaining < 0 ? ' · ∞ Unlimited' : ` · Left: ${result.free_remaining}/${result.free_limit || 2}`) : ''}
-                    
+                    {result.language.toUpperCase()}{(result.duration_ms || result.latency_ms) ? ` · ${result.duration_ms || result.latency_ms} ms` : ''}{result.free_remaining !== null && result.free_remaining !== undefined ? (result.free_remaining < 0 ? ' · ∞ Unlimited' : ` · Left: ${result.free_remaining}/${result.free_limit || 5}`) : ''}
                   </div>
+                  
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
@@ -752,8 +752,9 @@ useEffect(() => {
           {legal !== 'none' && (
             <div style={{ textAlign: 'left', background: '#0f172a', border: '1px solid #334155', borderRadius: 12, padding: 11, marginBottom: 10, color: '#cbd5e1', lineHeight: 1.5 }}>
               {legal === 'terms' && (isTwa
-                ? 'ATOL Code Fixer Terms: Free tier includes 2 repairs/24h (up to 3,500 chars). PRO (60 repairs/mo) and Studio & API (250 repairs/mo) are activated via Access Key.'
-                : 'ATOL Code Fixer Terms: Free tier includes 2 repairs/24h (up to 3,500 chars). PRO ($9.99/mo, 60 repairs/mo) and Studio & API ($19.99/mo, 250 repairs/mo) are personal/team subscriptions.')}
+                ? 'ATOL Code Fixer Terms: Free tier includes 5 repairs/24h (up to 5,000 chars). PRO (150 repairs/mo) and Studio & API (350 repairs/mo) are activated via Access Key.'
+                : 'ATOL Code Fixer Terms: Free tier includes 5 repairs/24h (up to 5,000 chars). PRO ($9.99/mo, 150 repairs/mo) and Studio & API ($19.99/mo, 350 repairs/mo) are personal/team subscriptions.')}
+              
               {legal === 'privacy' && 'Privacy Policy: Submitted code is scrubbed of secrets automatically and transmitted over HTTPS solely for real-time repair and AST verification. Code is never stored on disk.'}
               {legal === 'refund' && 'ATOL Code Fixer Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online.'}
             </div>
@@ -770,8 +771,9 @@ useEffect(() => {
           padding: '8px 14px', display: 'flex', justifyContent: 'center'
         }}>
           <div style={{ width: '100%', maxWidth: 560, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <span style={{ fontSize: 11.5, color: '#94a3b8' }}>Free Tier (2/day) • <b style={{ color: '#cbd5e1' }}>ATOL Network</b></span>
+            <span style={{ fontSize: 11.5, color: '#94a3b8' }}>Free Tier (5/day) • <b style={{ color: '#cbd5e1' }}>ATOL Network</b></span>
             <button
+              
               onClick={() => { setPanel(isTwa ? 'key' : 'plans'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               style={{ padding: '5px 11px', borderRadius: 8, border: 'none', background: '#10b981', color: '#042f2e', fontWeight: 800, fontSize: 11.5, cursor: 'pointer' }}
             >
