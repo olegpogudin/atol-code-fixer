@@ -66,9 +66,10 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
       '3. Tap Repair Code — AI compares 2–3 architectural alternatives and verifies AST syntax.'
     ],
     planTitle: 'ATOL Code Fixer · Plans',
-    freeDesc: 'Free ($0/mo): 2 fixes/24h (up to 3,500 chars), secret scrubbing + AST check.',
-    persDesc: 'PRO ($9.99/mo): 60 fixes/mo (up to 15,000 chars), OWASP security audit, priority queue.',
-    famDesc: 'Studio & API ($19.99/mo): 250 fixes/mo (up to 30,000 chars) + API key for IDE & CI/CD.',
+    freeDesc: 'Free ($0/mo): 5 fixes/24h (up to 5,000 chars), secret scrubbing + AST check.',
+    persDesc: 'PRO ($9.99/mo): 150 fixes/mo (up to 20,000 chars), OWASP security audit, priority queue.',
+    famDesc: 'Studio & API ($19.99/mo): 350 fixes/mo (up to 35,000 chars) + API key for IDE & CI/CD.',
+    
     payBtn: 'Pay',
     shieldNote: 'BONUS: ATOL SHIELD Enterprise ($99/mo) includes free access to Studio & API ($19.99/mo). Lite ($9) & PRO ($29) plans require a separate Code Fixer key.',
 
@@ -89,7 +90,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     linkXray: 'Alternatives Compared',
     history: 'Recent Repairs',
     proKey: 'Access Key',
-    proHint: 'Free: 2 fixes/24h. Enter your ATOL Code Fixer or ATOL SHIELD key.',
+    proHint: 'Free: 5 fixes/24h. Enter your ATOL Code Fixer or ATOL SHIELD key.',
+    
     save: 'Save',
     cats: { auto: 'Auto-Detect', python: 'Python', javascript: 'JS / TS', sql: 'SQL / DB', security: 'OWASP Audit' },
     sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
@@ -109,9 +111,10 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
       '3. Натисніть Виправити — ШІ порівняє 2–3 архітектурні варіанти та перевірить синтаксис AST.'
     ],
     planTitle: 'ATOL Code Fixer · Тарифи',
-    freeDesc: 'Free ($0/міс): 2 фікси/24 год (до 3 500 символів), очищення секретів + перевірка AST.',
-    persDesc: 'PRO ($9.99/міс): 60 фіксів/міс (до 15 000 символів), аудит OWASP, пріоритетна черга.',
-    famDesc: 'Studio & API ($19.99/міс): 250 фіксів/міс (до 30 000 символів) + API-ключ для IDE та CI/CD.',
+    freeDesc: 'Free ($0/міс): 5 фіксів/24 год (до 5 000 символів), очищення секретів + перевірка AST.',
+    persDesc: 'PRO ($9.99/міс): 150 фіксів/міс (до 20 000 символів), аудит OWASP, пріоритетна черга.',
+    famDesc: 'Studio & API ($19.99/міс): 350 фіксів/міс (до 35 000 символів) + API-ключ для IDE та CI/CD.',
+    
     payBtn: 'Оплатити',
     shieldNote: 'БОНУС: Тариф ATOL SHIELD Enterprise ($99/міс) включає безкоштовний доступ до Studio & API ($19.99/міс). Для тарифів Lite ($9) та PRO ($29) потрібен окремий ключ Code Fixer.',
     
@@ -131,7 +134,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     linkXray: 'Порівняння альтернатив',
     history: 'Історія ремонтів',
     proKey: 'Ключ доступу',
-    proHint: 'Безкоштовно: 2 фікси/24 год. Введіть ключ ATOL Code Fixer або ATOL SHIELD.',
+    proHint: 'Безкоштовно: 5 фіксів/24 год. Введіть ключ ATOL Code Fixer або ATOL SHIELD.',
+    
     save: 'Зберегти',
     cats: { auto: 'Авто-вибір', python: 'Python', javascript: 'JS / TS', sql: 'SQL / БД', security: 'Аудит OWASP' },
     sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
@@ -150,9 +154,10 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
       '3. Нажмите Исправить — ИИ сравнит 2–3 архитектурных варианта и проверит синтаксис AST.'
     ],
     planTitle: 'ATOL Code Fixer · Тарифы',
-    freeDesc: 'Free ($0/мес): 2 фикса/24 ч (до 3 500 символов), очистка секретов + проверка AST.',
-    persDesc: 'PRO ($9.99/мес): 60 фиксов/мес (до 15 000 символов), аудит OWASP, приоритет.',
-    famDesc: 'Studio & API ($19.99/мес): 250 фиксов/мес (до 30 000 символов) + API-ключ для IDE и CI/CD.',
+    freeDesc: 'Free ($0/мес): 5 фиксов/24 ч (до 5 000 символов), очистка секретов + проверка AST.',
+    persDesc: 'PRO ($9.99/мес): 150 фиксов/мес (до 20 000 символов), аудит OWASP, приоритет.',
+    famDesc: 'Studio & API ($19.99/мес): 350 фиксов/мес (до 35 000 символов) + API-ключ для IDE и CI/CD.',
+    
     payBtn: 'Оплатить',
     shieldNote: 'БОНУС: Тариф ATOL SHIELD Enterprise ($99/мес) включает бесплатный доступ к Studio & API ($19.99/мес). Для тарифов Lite ($9) и PRO ($29) требуется отдельный ключ Code Fixer.',
     
@@ -172,7 +177,8 @@ const BASE_COPY: Record<'en' | 'uk' | 'ru', CopyPack> = {
     linkXray: 'Сравнение альтернатив',
     history: 'История ремонтов',
     proKey: 'Ключ доступа',
-    proHint: 'Бесплатно: 2 фикса/24 ч. Введите ключ ATOL Code Fixer или ATOL SHIELD.',
+    proHint: 'Бесплатно: 5 фиксов/24 ч. Введите ключ ATOL Code Fixer или ATOL SHIELD.',
+    
     save: 'Сохранить',
     cats: { auto: 'Авто-выбор', python: 'Python', javascript: 'JS / TS', sql: 'SQL / БД', security: 'Аудит OWASP' },
     sampleScam: 'def check(x)\n    DB_PASS = "AdminSecret2026!"\n    if x > 10\n        return {"ok": True, "p": DB_PASS}',
