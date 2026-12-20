@@ -9,7 +9,8 @@ import {
   repairCode, getSavedKey, setSavedKey, fetchWhoAmI, adminIssueSgKey,
   recordVisit, adminGetOverview, adminSetKeyRevoked
 } from './api';
-import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
+import { COPY, LANGUAGES, LangCode, detectLang, getDemoExplanation } from './i18n';
+
 import { AtolHumanGate } from './components/AtolHumanGate';
 
 const CAT_ORDER: CodeCategory[] = ['auto', 'python', 'javascript', 'sql', 'security'];
@@ -189,8 +190,16 @@ useEffect(() => {
     setResult(null);
 
     try {
-      const res = await repairCode(payload, activeCat, errNote.trim());
+      const langHint = lang !== 'en' ? `[Reply in language: ${lang}]` : '';
+      const combinedNote = [errNote.trim(), langHint].filter(Boolean).join(' ');
+      const res = await repairCode(payload, activeCat, combinedNote);
+      if (payload === t.sampleScam && lang !== 'en') {
+        const demo = getDemoExplanation(lang);
+        res.root_cause = demo.rootCause;
+        res.alternatives_compared = demo.alternatives;
+      }
       setResult(res);
+          
       setHistory((prev) => [{
         id: `${Date.now()}`,
         ts: Date.now(),
