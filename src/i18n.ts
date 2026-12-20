@@ -212,6 +212,65 @@ export function detectLang(): LangCode {
     return 'en';
   }
 }
+export interface DemoExplanation {
+  rootCause: string;
+  alternatives: string;
+}
+
+const DEMO_EXPLANATIONS: Record<LangCode, DemoExplanation> = {
+  en: {
+    rootCause: "Hardcoded database credentials pose a severe security risk, and the function lacks error handling or return types for inputs where x <= 10.",
+    alternatives: "Storing credentials in environment variables was chosen over external secret managers to keep the fix self-contained while eliminating hardcoded leaks.",
+  },
+  uk: {
+    rootCause: "Жорстко зашиті облікові дані БД становлять критичний ризик безпеки, а функція не має обробки помилок та типізації повернення для значень x <= 10.",
+    alternatives: "Зберігання секретів у змінних оточення обрано замість зовнішніх менеджерів секретів, щоб виправлення залишалося автономним і повністю усувало витік пароля в коді.",
+  },
+  ru: {
+    rootCause: "Жёстко зашитые учётные данные БД создают критический риск безопасности, а функция не имеет обработки ошибок и явного возврата для случаев x <= 10.",
+    alternatives: "Хранение секретов в переменных окружения выбрано вместо внешних менеджеров секретов, чтобы исправление оставалось автономным и полностью исключало утечку пароля в коде.",
+  },
+  pl: {
+    rootCause: "Zahardkodowane poświadczenia bazy danych stanowią poważne zagrożenie bezpieczeństwa, a funkcja nie obsługuje błędów ani typów zwracanych dla x <= 10.",
+    alternatives: "Przechowywanie poświadczeń w zmiennych środowiskowych wybrano zamiast zewnętrznych menedżerów sekretów, aby poprawka była samodzielna i eliminowała wyciek hasła.",
+  },
+  de: {
+    rootCause: "Hartcodierte Datenbank-Zugangsdaten stellen ein hohes Sicherheitsrisiko dar, zudem fehlen Fehlerbehandlung und Rückgabetypen für Eingaben mit x <= 10.",
+    alternatives: "Umgebungsvariablen wurden externen Secret-Managern vorgezogen, damit der Fix eigenständig bleibt und hartcodierte Passwort-Leaks vollständig beseitigt.",
+  },
+  fr: {
+    rootCause: "Les identifiants de base de données codés en dur posent un risque critique, et la fonction manque de gestion d'erreurs ou de retour explicite lorsque x <= 10.",
+    alternatives: "Les variables d'environnement ont été choisies plutôt qu'un gestionnaire externe afin de garder le correctif autonome tout en éliminant les fuites de secrets.",
+  },
+  es: {
+    rootCause: "Las credenciales de base de datos codificadas representan un grave riesgo de seguridad, y la función carece de manejo de errores o retorno para x <= 10.",
+    alternatives: "Se eligieron variables de entorno en lugar de gestores externos de secretos para mantener la solución autocontenida y eliminar filtraciones en el código.",
+  },
+  it: {
+    rootCause: "Le credenziali del database hardcoded rappresentano un grave rischio di sicurezza e la funzione manca di gestione degli errori o valori di ritorno per x <= 10.",
+    alternatives: "Le variabili d'ambiente sono state preferite ai gestori esterni di segreti per mantenere la correzione autonoma ed eliminare perdite di credenziali nel codice.",
+  },
+  ja: {
+    rootCause: "ハードコードされたDB認証情報は重大なセキュリティリスクとなり、x <= 10 の入力に対するエラー処理や戻り値の型定義も欠落しています。",
+    alternatives: "外部シークレットマネージャーではなく環境変数を選択することで、単体で完結する修正を保ちつつ認証情報のハードコード漏洩を解消しました。",
+  },
+  zh: {
+    rootCause: "硬编码的数据库凭据会带来严重的安全风险，且该函数在 x <= 10 时缺少错误处理和明确的返回类型。",
+    alternatives: "选择环境变量而非外部密钥管理器，可在保持修复方案独立自洽的同时彻底消除硬编码凭据泄露。",
+  },
+  ko: {
+    rootCause: "하드코딩된 DB 자격 증명은 심각한 보안 위험을 초래하며, x <= 10 입력에 대한 오류 처리와 반환 타입 정의가 누락되어 있습니다.",
+    alternatives: "외부 시크릿 매니저 대신 환경 변수를 선택하여 코드를 독립적으로 유지하면서도 하드코딩된 비밀번호 유출을 원천 차단했습니다.",
+  },
+  th: {
+    rootCause: "ข้อมูลรับรองฐานข้อมูลที่ฝังไว้ในโค้ดมีความเสี่ยงด้านความปลอดภัยสูง และฟังก์ชันขาดการจัดการข้อผิดพลาดหรือค่าที่ส่งกลับเมื่อ x <= 10",
+    alternatives: "เลือกใช้ตัวแปรสภาพแวดล้อมแทนตัวจัดการความลับภายนอก เพื่อให้โค้ดทำงานได้ด้วยตนเองและขจัดการรั่วไหลของรหัสผ่านในโค้ด",
+  },
+};
+
+export function getDemoExplanation(lang: LangCode): DemoExplanation {
+  return DEMO_EXPLANATIONS[lang] || DEMO_EXPLANATIONS.en;
+}
 
     
    
