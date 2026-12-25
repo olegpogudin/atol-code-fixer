@@ -324,6 +324,37 @@ useEffect(() => {
             <KeyRound size={14} /> {badgeLabel}
           </button>
         </header>
+        <div style={{ marginBottom: 10, padding: '9px 12px', borderRadius: 12, border: '1px solid rgba(52, 211, 153, 0.35)', background: 'rgba(6, 78, 59, 0.28)' }}>
+          <div style={{ fontSize: 11.5, fontWeight: 800, color: '#34d399', marginBottom: 4 }}>
+            {lang === 'uk' ? '⚡ Швидкий старт (3 кроки)' : lang === 'ru' ? '⚡ Быстрый старт (3 шага)' : lang === 'pl' ? '⚡ Szybki start (3 kroki)' : lang === 'de' ? '⚡ Schnellstart (3 Schritte)' : lang === 'fr' ? '⚡ Démarrage rapide (3 étapes)' : lang === 'es' ? '⚡ Inicio rápido (3 pasos)' : lang === 'it' ? '⚡ Avvio rapido (3 passaggi)' : lang === 'ja' ? '⚡ クイックスタート（3ステップ）' : lang === 'zh' ? '⚡ 快速开始（3步）' : lang === 'ko' ? '⚡ 빠른 시작 (3단계)' : lang === 'th' ? '⚡ เริ่มต้นใช้งานด่วน (3 ขั้นตอน)' : '⚡ Quick Start (3 Steps)'}
+          </div>
+          <div style={{ fontSize: 11.5, lineHeight: 1.45, color: '#e2e8f0' }}>
+            {lang === 'uk'
+              ? '1. Оберіть мову коду або режим нижче → 2. Вставте фрагмент коду чи лог помилки → 3. Натисніть Repair Code, щоб отримати чисте виправлення.'
+              : lang === 'ru'
+              ? '1. Выберите язык кода или режим ниже → 2. Вставьте фрагмент кода или лог ошибки → 3. Нажмите Repair Code для мгновенного исправления.'
+              : lang === 'pl'
+              ? '1. Wybierz język kodu lub tryb poniżej → 2. Wklej kod lub log błędu → 3. Kliknij Repair Code, aby uzyskać gotową poprawkę.'
+              : lang === 'de'
+              ? '1. Wählen Sie unten Sprache oder Modus → 2. Code oder Fehlerlog einfügen → 3. Auf Repair Code tippen für sofortige Korrektur.'
+              : lang === 'fr'
+              ? '1. Choisissez le langage ou le mode ci-dessous → 2. Collez votre code ou erreur → 3. Appuyez sur Repair Code pour corriger.'
+              : lang === 'es'
+              ? '1. Elige el lenguaje o modo abajo → 2. Pega tu código o error → 3. Pulsa Repair Code para obtener la solución.'
+              : lang === 'it'
+              ? '1. Scegli linguaggio o modalità sotto → 2. Incolla il codice o l’errore → 3. Tocca Repair Code per la correzione.'
+              : lang === 'ja'
+              ? '1. 下で言語またはモードを選択 → 2. コードやエラーログを貼り付け → 3. Repair Code を押して即座に修正。'
+              : lang === 'zh'
+              ? '1. 在下方选择代码语言或模式 → 2. 粘贴代码或报错日志 → 3. 点击 Repair Code 获取修复结果。'
+              : lang === 'ko'
+              ? '1. 아래에서 코드 언어 또는 모드 선택 → 2. 코드나 오류 로그 붙여넣기 → 3. Repair Code를 눌러 즉시 수정.'
+              : lang === 'th'
+              ? '1. เลือกภาษาโค้ดหรือโหมดด้านล่าง → 2. วางโค้ดหรือบันทึกข้อผิดพลาด → 3. กด Repair Code เพื่อรับโค้ดที่แก้ไขแล้ว'
+              : '1. Choose code language or mode below → 2. Paste broken code or error log → 3. Tap Repair Code for instant AI fix.'}
+          </div>
+        </div>
+
 
         <div style={{
           textAlign: 'center', padding: '7px 10px', borderRadius: 11, marginBottom: 10,
