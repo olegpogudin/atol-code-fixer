@@ -281,31 +281,25 @@ useEffect(() => {
     <AtolHumanGate isTwa={isTwa} productName="ATOL CODE FIXER">
     <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <style>{`@keyframes atolPulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #34d399; } 50% { opacity: 0.35; transform: scale(0.82); box-shadow: 0 0 2px #10b981; } }`}</style>
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 54px' }}>
-
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover', border: '1px solid rgba(52, 211, 153, 0.45)', boxShadow: '0 0 16px rgba(52, 211, 153, 0.25)' }} />
-            <div style={{ minWidth: 0 }}>
-              <div style={{
-                fontWeight: 900, fontSize: 18, letterSpacing: '0.02em', lineHeight: 1.1,
-                background: 'linear-gradient(180deg, #a7f3d0 0%, #34d399 45%, #059669 100%)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                filter: 'drop-shadow(0 1px 0 #064e3b) drop-shadow(0 2px 0 #022c22) drop-shadow(0 5px 10px rgba(16, 185, 129, 0.4))'
-              }}>
-                ATOL Code Fixer
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'atolPulse 2s ease-in-out infinite', flexShrink: 0 }} />
-                <span style={{ fontSize: 13.5, fontWeight: 900, color: '#34d399', letterSpacing: '0.04em', textShadow: '0 1px 0 #064e3b, 0 2px 6px rgba(16, 185, 129, 0.4)' }}>
-                  FIXER ACTIVE
-                </span>
-                <span style={{ fontSize: 10.5, fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.04em' }}>
-                  · PLAN: {badgeLabel}
-                </span>
-              </div>
-            </div>
+      <div style={{ maxWidth: 860, margin: '0 auto', padding: '14px 12px 76px' }}>
+          <div style={{ marginBottom: 12, borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(52, 211, 153, 0.45)', boxShadow: '0 10px 28px rgba(2, 6, 23, 0.65), 0 0 24px rgba(16, 185, 129, 0.18)', background: '#071324' }}>
+            <img
+              src="/banner-code-fixer.jpg"
+              alt="ATOL Code Fixer"
+              style={{ width: '100%', aspectRatio: '16 / 7', maxHeight: 240, objectFit: 'cover', display: 'block' }}
+            />
           </div>
+          <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
+              <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'atolPulse 2s ease-in-out infinite', flexShrink: 0 }} />
+              <span style={{ fontSize: 13.5, fontWeight: 900, color: '#34d399', letterSpacing: '0.04em', textShadow: '0 1px 0 #064e3b, 0 2px 6px rgba(16, 185, 129, 0.4)' }}>
+                FIXER ACTIVE
+              </span>
+              <span style={{ fontSize: 11, fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.04em' }}>
+                • PLAN: {badgeLabel}
+              </span>
+            </div>
+
 
           <button
             onClick={() => { const next = panel === 'key' ? 'none' : 'key'; setPanel(next); if (next === 'key' && isAdmin) loadAdmin(); }}
@@ -813,7 +807,8 @@ useEffect(() => {
           background: 'rgba(15,23,42,0.96)', borderTop: '1px solid #1e293b',
           padding: '8px 14px', display: 'flex', justifyContent: 'center'
         }}>
-          <div style={{ width: '100%', maxWidth: 560, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <div style={{ width: '100%', maxWidth: 860, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  
             <span style={{ fontSize: 11.5, color: '#94a3b8' }}>Free Tier (5/day) • <b style={{ color: '#cbd5e1' }}>ATOL Network</b></span>
             <button
               
