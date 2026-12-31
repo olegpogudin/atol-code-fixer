@@ -224,6 +224,11 @@ useEffect(() => {
   const handleSaveKey = async () => {
     const clean = keyInput.trim();
     if (!clean) { handleResetKey(); return; }
+    const low = clean.toLowerCase();
+    if (low.startsWith('sg_') || low.startsWith('ds_') || low.startsWith('atol_lite_')) {
+      setError('This key is for another ATOL app. Use a Code Fixer or Ecosystem Bundle key.');
+      return;
+    }
     try {
       const info = await fetchWhoAmI(clean);
       setSavedKey(clean);
@@ -236,6 +241,7 @@ useEffect(() => {
       setError(e instanceof Error ? e.message : 'Invalid key');
     }
   };
+
 
   const handleIssueKey = async () => {
     if (adminBusy) return;
