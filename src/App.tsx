@@ -116,8 +116,14 @@ useEffect(() => {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setError('File exceeds 5 MB limit.');
+      e.target.value = '';
+      return;
+    }
     try {
-      const content = await file.text();
+      const content = await file.slice(0, 60000).text();
+      
       setText(content);
       setUploadedFileName(file.name);
       setResult(null);
@@ -154,7 +160,8 @@ useEffect(() => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    
   };
 
   const handleShareFixed = async () => {
