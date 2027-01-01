@@ -474,7 +474,8 @@ useEffect(() => {
               <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#2dd4bf', color: '#042f2e', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
                 {t.save}
               </button>
-              {apiKey && (
+              {(apiKey || keyInput.trim()) && (
+          
                 <button onClick={handleResetKey} style={{ padding: '8px 11px', borderRadius: 10, border: '1px solid #ef444455', background: '#ef44441a', color: '#f87171', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
                   Reset
                 </button>
